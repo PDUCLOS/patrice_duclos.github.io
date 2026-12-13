@@ -4,18 +4,18 @@ from pathlib import Path
 from render import head, nav, FOOTER, arrow, e
 
 DECKS = [
-    dict(slug="plateforme-tarifs", kind="Présentation commerciale",
+    dict(slug="plateforme-tarifs", kind="Présentation commerciale (oct. 2026)",
          title="Plateforme tarifs — entrer en négociation en sachant",
-         lead="La présentation qui vend le produit à une direction Achats : enjeux, six chapitres fonctionnels du fichier reçu "
-              "au pilotage du service, différenciation, limites assumées et prochaine étape.",
+         lead="La présentation commerciale d'octobre 2026 (v1) destinée à une direction Achats : enjeux, six chapitres fonctionnels "
+              "du fichier reçu au pilotage du service, différenciation et limites assumées. Le produit a depuis été refondu sur PostgreSQL 16 + pgvector, React / TypeScript + FastAPI et vLLM (v0.1.102).",
          audience="Direction Achats, acheteurs, décideurs",
          points=["Structurée en 6 chapitres, chacun répondant à une question d'acheteur",
                  "Chaque promesse adossée à un écran qui existe — et une page « ce qui n'est pas encore livré »",
                  "Écrans issus de la démonstration (données fictives)"]),
-    dict(slug="hausses-tarifaires", kind="Présentation technique & demande de décision",
+    dict(slug="hausses-tarifaires", kind="Présentation technique & décision (oct. 2026)",
          title="Hausses tarifaires — le socle est construit",
-         lead="La note de décision présentée à la direction : constat chiffré, difficultés structurelles, chaîne de traitement, "
-              "calculs clés, état de réalisation, chiffrage en jours, risques et trois décisions demandées.",
+         lead="La note de décision d'octobre 2026 présentée à la direction : constat chiffré, difficultés structurelles, chaîne de traitement, "
+              "calculs clés, état de réalisation, chiffrage en jours, risques et décisions demandées. Depuis, le socle a migré vers PostgreSQL 16 + pgvector, React / TypeScript + FastAPI et vLLM (contrat 3.49).",
          audience="Direction Achats, DSI, sponsor du projet",
          points=["Suivi de projet : réalisé / à décider / plus tard, chiffré en jours",
                  "Risques explicites et la façon de les tenir",
@@ -66,9 +66,15 @@ def deck_page(deck, projects):
     </header>
     <section class="page-section">
         <div class="section-container">
-            <div class="arg-card arg-card--rh" style="margin-bottom:2.5rem"><span class="arg-label">Ce que montre ce support</span><ul>
-                {''.join(f'<li>{p}</li>' for p in deck['points'])}
-                <li><em>Version anonymisée pour le portfolio : nom de l'entreprise, fournisseurs, entités et sites retirés ; notes du présentateur non publiées.</em></li></ul></div>
+            <div class="two-col" style="margin-bottom:2.5rem">
+                <div class="arg-card arg-card--rh"><span class="arg-label">Ce que montre ce support (octobre 2026)</span><ul>
+                    {''.join(f'<li>{p}</li>' for p in deck['points'])}
+                    <li><em>Version anonymisée pour le portfolio : nom de l'entreprise, fournisseurs, entités et sites retirés ; notes du présentateur non publiées.</em></li></ul></div>
+                <div class="arg-card arg-card--ok"><span class="arg-label">Évolution livrée depuis (décembre 2026 · v0.1.102)</span><ul>
+                    <li><strong>Refonte complète</strong> : migration <strong>PostgreSQL 16 + pgvector</strong> (15 M mouvements, 1 M réf.), nouvelle app <strong>React / TypeScript + FastAPI</strong> (72 écrans, 6 menus métier, 10 langues) ; retrait de DuckDB et R/Shiny.</li>
+                    <li><strong>Assistant LLM local 100 % vLLM</strong> : <code>Qwen2.5-14B-Instruct-AWQ</code> + <code>Qwen3-Embedding-4B</code> derrière un routeur interne (relais API isolé), routeur sémantique (98,7 %), harnais versionnés, zéro prix envoyé au modèle.</li>
+                    <li><strong>Industrialisation</strong> : contrat <strong>3.49</strong> (schéma 45), 11 profils RBAC + 2FA TOTP, Base articles typée à 94,1 %, ≈ 14 800 tests, supervision IAOps (B-288). <a href="/projets/achats-negociation.html" style="color:var(--accent)">Voir l'état actuel →</a></li></ul></div>
+            </div>
             <div class="deck">{''.join(figs)}</div>
         </div>
     </section>

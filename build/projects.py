@@ -927,10 +927,10 @@ STRENGTHS = {
         "<strong>Prêt à déployer</strong> : 562 tests, Docker non-root, DAG Airflow mensuel et CronJob Kubernetes équivalent.",
     ],
     "achats-negociation": [
-        "<strong>Projet piloté de bout en bout</strong> : cadrage, business case en 3 scénarios, architecture, recette, déploiement, mise en marché.",
-        "<strong>Jamais deviné</strong> : ce que le moteur ne sait pas lire reste vide avec son motif, jamais zéro.",
-        "<strong>Évolutif par configuration</strong> : ajouter un fournisseur relève du YAML, pas du code ; cascade de rattachement L0 → L3 avec arbitrage humain.",
-        "<strong>Qualité industrielle</strong> : ≈ 4 650 tests, 91 vues d'interface sous contrat versionné, 8 profils d'habilitation.",
+        "<strong>Projet piloté de bout en bout</strong> : cadrage, business case en 3 scénarios, architecture PostgreSQL + FastAPI + React/TS, recette, déploiement Docker sur VPS, mise en marché.",
+        "<strong>Assistant LLM local conforme</strong> : 100 % vLLM (Qwen2.5-14B-AWQ + Qwen3-Embedding-4B, relais isolé), recherche hybride pgvector + tsvector en 10 langues, routeur sémantique (98,7 %), aucun prix envoyé au modèle.",
+        "<strong>Évolutif par configuration</strong> : ajouter un fournisseur relève du YAML, pas du code ; cascade de rattachement L0 → L3 avec arbitrage humain, Base articles typée à 94,1 %.",
+        "<strong>Qualité industrielle</strong> : ≈ 14 800 tests (pytest + Vitest), bancs IA 200/200 et 2 019/2 019 tours, contrat 3.49, 11 profils RBAC + 2FA TOTP, supervision IAOps.",
     ],
     "csvtraitement": [
         "<strong>Gros volumes sans saturer la mémoire</strong> : lecture en streaming par blocs de 10 000 lignes, 500 K+ lignes traitées.",

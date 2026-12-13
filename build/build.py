@@ -28,12 +28,12 @@ EXISTING = {
     "stripe-architecture": "BLOC2-STRIPE/presentation/stripe_architecture_globale.drawio",
     "stripe-aws": "BLOC2-STRIPE/presentation/stripe_aws_cible.drawio",
     "fraude-pipeline": "BLOC3-FRAUD-DETECTION/docs/diagrams/02_pipeline.drawio",
-    "achats-parcours": "Purchasingsolution/docs/presentation-vendeur/02_parcours_tarif.drawio",
-    "achats-cascade": "Purchasingsolution/docs/presentation-vendeur/03_cascade_rattachement.drawio",
-    "achats-architecture": "Purchasingsolution/docs/ARCHITECTURE_PIPELINE.drawio",
-    "achats-arch-pipeline": "Purchasingsolution/tarifs-fournisseurs/docs/architecture/01_pipeline_donnees.drawio",
-    "achats-arch-logique": "Purchasingsolution/tarifs-fournisseurs/docs/architecture/03_logique_couches_et_regles.drawio",
-    "achats-arch-deploiement": "Purchasingsolution/tarifs-fournisseurs/docs/architecture/04_deploiement_et_ci.drawio",
+    "achats-parcours": "Purchasingsolution/docs/schemas/drawio/presentation/02_parcours_tarif.drawio",
+    "achats-cascade": "Purchasingsolution/docs/schemas/drawio/conference/03_cascade_rattachement_reelle.drawio",
+    "achats-architecture": "Purchasingsolution/docs/schemas/drawio/architecture/ARCHITECTURE_PIPELINE.drawio",
+    "achats-arch-pipeline": "Purchasingsolution/docs/schemas/drawio/architecture/01_pipeline_donnees.drawio",
+    "achats-assistant-arbre": "Purchasingsolution/docs/schemas/drawio/rag_llm/05_arbre_decision_assistant.drawio",
+    "achats-arch-deploiement": "Purchasingsolution/docs/schemas/drawio/architecture/04_deploiement_et_ci.drawio",
 }
 # Masking rules live in build/redact.local (gitignored, tab-separated "regex<TAB>replacement")
 # so the sensitive values themselves never get published with the build script.
@@ -169,37 +169,39 @@ STACK = [
                                    ("Kafka + Debezium (CDC)", 3, "Stripe"),
                                    ("Kubernetes CronJob", 2, "HVAC"),
                                    ("Databricks DLT / Asset Bundles", 2, "LyonFlow Databricks")]),
-    ("Stockage & modélisation", [("PostgreSQL / PostGIS / pgRouting", 4, "LyonFlow, Stripe, Fraude"),
+    ("Stockage & modélisation", [("PostgreSQL / pgvector / PostGIS", 4, "Buyvera (15 M mouv., 1 M réf.), LyonFlow, Stripe, Fraude"),
                                  ("SQL (analytique, spatial, OLAP)", 4, "tous les projets"),
+                                 ("Snowflake / dbt / Delta Lake", 3, "Rhône Distribution, Stripe, LyonFlow Databricks"),
                                  ("Redis (feature store)", 3, "Stripe"),
                                  ("MongoDB", 3, "Stripe"),
                                  ("TimescaleDB", 3, "Maintenance prédictive"),
-                                 ("Snowflake / Delta Lake", 2, "Stripe, LyonFlow Databricks"),
                                  ("ChromaDB (vectoriel)", 3, "Copilote maintenance")]),
     ("Machine Learning", [("XGBoost / LightGBM", 4, "LyonFlow, Stripe, Fraude, HVAC, IRA"),
                           ("scikit-learn", 4, "tous les projets ML"),
                           ("Séries temporelles (Prophet, LSTM)", 3, "HVAC"),
                           ("Traitement du signal (SciPy)", 3, "Maintenance prédictive"),
                           ("SHAP / explicabilité", 3, "HVAC")]),
-    ("IA générative & agents", [("RAG hybride (dense + BM25 + RRF)", 3, "Copilote maintenance"),
-                                ("LLM local (MLX, Qwen2.5)", 3, "Copilote maintenance"),
-                                ("LangChain LCEL / RAGAS", 3, "Copilote maintenance"),
+    ("IA générative & agents", [("RAG hybride (pgvector, BM25, tsvector, RRF)", 4, "Buyvera (10 langues, routeur sémantique), Copilote ERP, Copilote maintenance"),
+                                ("LLM local (vLLM, Qwen2.5-AWQ, Qwen3-Embedding, MLX)", 4, "Buyvera (100 % vLLM, 2 instances + routeur), Copilote ERP, Copilote maintenance"),
+                                ("Évaluation & conformité IA (harnais, AI Act, RGPD)", 4, "Buyvera (bancs 200 / 2 000 q., 2 019 tours, registre IA), Copilote ERP"),
+                                ("LangChain LCEL / RAGAS", 3, "Copilote maintenance, Copilote ERP"),
                                 ("Model Context Protocol", 3, "Serveurs MCP")]),
     ("MLOps & qualité", [("MLflow (tracking + registry)", 4, "LyonFlow, Stripe, Maintenance prédictive"),
-                         ("Drift : Evidently / PSI", 4, "LyonFlow, Stripe, Maintenance prédictive"),
-                         ("pytest (≈ 1 600 tests cumulés)", 4, "LyonFlow 653, HVAC 559, MLindustrial 223…"),
-                         ("GitHub Actions (ruff, mypy, bandit, CodeQL)", 4, "LyonFlow, Stripe, HVAC, RAG, MLindustrial"),
+                         ("Drift & IAOps : Evidently / PSI", 4, "Buyvera (B-288), LyonFlow, Stripe, Maintenance prédictive"),
+                         ("pytest & Vitest (≈ 16 400 tests)", 4, "Buyvera ≈ 14 800, LyonFlow 653, HVAC 559, MLindustrial 223…"),
+                         ("GitHub Actions (ruff, mypy, bandit, CodeQL)", 4, "Buyvera, LyonFlow, Stripe, HVAC, RAG, MLindustrial"),
                          ("Prometheus / Grafana", 3, "LyonFlow, Copilote maintenance")]),
-    ("Déploiement & infrastructure", [("Docker / Docker Compose", 4, "tous les projets industrialisés"),
-                                      ("FastAPI", 4, "LyonFlow, Fraude, HVAC, RAG, IRA"),
-                                      ("Nginx, systemd, TLS, VPS Linux", 3, "Buyvera — négociation achats, LyonFlow"),
+    ("Déploiement & infrastructure", [("Docker / Docker Compose", 4, "Buyvera (pile complète + kit hors ligne), tous les projets industrialisés"),
+                                      ("FastAPI", 4, "Buyvera (11 profils RBAC, 2FA TOTP), LyonFlow, Fraude, HVAC, RAG"),
+                                      ("Nginx / Caddy, systemd, TLS, VPS Linux", 4, "Buyvera (app.buyvera.fr), LyonFlow"),
                                       ("Terraform (AWS)", 3, "Stripe"),
-                                      ("Kubernetes (manifests)", 2, "HVAC")]),
-    ("Restitution & métier", [("Power BI / DAX / Power Query", 5, "Carrier"),
+                                      ("Kubernetes (manifests)", 2, "HVAC, Copilote ERP")]),
+    ("Restitution & métier", [("React / TypeScript (Vite, Tailwind)", 3, "Buyvera (72 écrans, 10 langues, Vitest)"),
+                              ("Power BI / DAX / Power Query", 5, "Carrier, Buyvera BI"),
                               ("Streamlit", 4, "LyonFlow, Stripe, Fraude, HVAC, RAG"),
-                              ("SAP / ERP", 4, "Carrier, 20 ans de distribution"),
-                              ("Excel avancé / VBA", 5, "Carrier"),
-                              ("Gouvernance / RGPD", 3, "Spotify, LyonFlow, Stripe")]),
+                              ("SAP / ERP", 4, "Carrier, Buyvera, 20 ans de distribution"),
+                              ("Excel avancé / VBA", 5, "Carrier, Buyvera"),
+                              ("Gouvernance / RGPD / AI Act", 4, "Buyvera (11 profils, audit RGPD/AI Act), Rhône Distribution, Spotify, LyonFlow")]),
 ]
 
 
@@ -216,8 +218,9 @@ def page_stack():
                 <span class="skill-name">{e(name)}<br><small class="code-caption">{e(where)}</small></span>{dots(lvl)}</div>"""
                        for name, lvl, where in items)
         groups.append(f'<div class="skill-group reveal"><h3 class="skill-group-title">{e(title)}</h3><div class="skill-items">{rows}</div></div>')
-    langs = [("Python", "Langage principal : pipelines, ML, API, tests"), ("SQL", "PostgreSQL, spatial, OLAP, Snowflake"),
-             ("HCL", "Terraform AWS"), ("DAX / M", "Power BI, Power Query"), ("Bash", "Déploiement, health checks"),
+    langs = [("Python", "Langage principal : pipelines, ML, API, tests"), ("SQL", "PostgreSQL, pgvector, spatial, OLAP, Snowflake, dbt"),
+             ("TypeScript", "React, Vite, Tailwind, Vitest (Buyvera)"), ("HCL", "Terraform AWS"),
+             ("DAX / M", "Power BI, Power Query"), ("Bash", "Déploiement, health checks"),
              ("YAML", "CI, Kubernetes, configs"), ("VBA", "Automatisation Excel")]
     lang_html = "".join(f'<div class="kpi"><b style="font-size:1.2rem">{e(n)}</b><span>{e(d)}</span></div>' for n, d in langs)
     body = hero("Stack MLOps", "// Compétences prouvées par le code",
@@ -260,8 +263,7 @@ def page_rh():
          "12 mois chez Carrier avec trois dispositifs restés en service après mon départ, et une plateforme MLOps déployée <strong>en production</strong>. "
          "Le passage à la data est acquis ; ce qui reste, c'est 20 ans de terrain que les profils juniors n'ont pas."),
         ("« Senior métier, mais junior technique ? »",
-         "Le code est public et vérifiable : environ 1 600 tests automatisés cumulés, intégration continue, Docker, Airflow, MLflow, "
-         "Terraform. La <a href=\"/profil-tech.html\" style=\"color:var(--accent)\">page technique</a> détaille chaque preuve."),
+         "Le code est vérifiable : ≈ 1 600 tests automatisés sur les dépôts publics et ≈ 14 800 sur Buyvera (pilote d'architecture et d'agents IA sous contrats versionnés, revues de code et tests bloquants), CI, Docker, Airflow, MLflow, vLLM, Terraform. La <a href=\"/profil-tech.html\" style=\"color:var(--accent)\">page technique</a> détaille chaque preuve."),
         ("« Pourquoi pas un profil plus jeune et moins cher ? »",
          "Parce que le coût d'un projet data raté ne vient presque jamais du code : il vient d'un problème mal posé. "
          "Je sais parler à un directeur commercial, un acheteur, un technicien de maintenance — et traduire leur besoin en indicateurs."),
@@ -269,8 +271,8 @@ def page_rh():
          "Mes projets suivent les standards d'équipe : conventions documentées, tests bloquants en CI, "
          "documentation d'architecture, diagrammes draw.io. Expérience de projets d'équipe en formation et en contexte international chez Carrier."),
         ("« Quel type de poste ? »",
-         "Data Analyst en gouvernance et qualité des données, dans l'industrie, l'énergie, la distribution B2B "
-         "ou la supply chain — là où la double compétence métier + data a le plus de valeur. Région lyonnaise, hybride."),
+         "Architecte en intelligence artificielle (gouvernance, qualité des données, architectures Data & IA, déploiement LLM / MLOps), dans l'industrie, l'énergie, la distribution B2B "
+         "ou la supply chain — là où la double compétence métier + IA a le plus de valeur. Région lyonnaise, hybride."),
     ]
     obj_html = "".join(f'<details class="objection"><summary>{q}</summary><p>{a}</p></details>' for q, a in objections)
     body = hero("Recruteurs", "// Pour les RH et managers",
@@ -364,19 +366,19 @@ def page_rh():
 def page_tech():
     path = "/profil-tech.html"
     proofs = [
-        ("Architecture de données", "Medallion Bronze/Silver/Gold sur PostgreSQL/PostGIS ; OLTP → CDC Debezium → Kafka → Redis / MongoDB → Snowflake ; schémas en étoile.",
-         "lyonflow"),
-        ("Orchestration", "28 DAGs Airflow (collecte */5 min, transforms, ML, maintenance) ; CronJob Kubernetes équivalent à un DAG.",
+        ("Architecture de données", "PostgreSQL 16 + pgvector (15 M mouv., 1 M réf.) ; Medallion Bronze/Silver/Gold sur PostgreSQL/PostGIS et Snowflake/dbt ; CDC Debezium → Kafka.",
+         "achats-negociation"),
+        ("Orchestration", "28 DAGs Airflow (collecte */5 min, transforms, ML, maintenance) ; précalculs nocturnes Buyvera ; CronJob Kubernetes.",
          "lyonflow"),
         ("Cycle de vie ML", "MLflow registry, split temporel anti-fuite, features partagées train/serve, garde-fous de fuite par actif.",
          "stripe-fraude-temps-reel"),
-        ("Monitoring & boucle fermée", "Dérive Evidently / PSI, précision et rappel réellement servis, réentraînement automatique avec délai de carence.",
+        ("Monitoring & IAOps", "Dérive Evidently / PSI, supervision IAOps (B-288 : SQL, CPU/RAM, registre IA, logs RGPD), réentraînement automatique.",
          "stripe-fraude-temps-reel"),
-        ("Serving & exploitation", "FastAPI avec clé API et seuil métier, Nginx + TLS, systemd, deploy / rollback scriptés, 20 health checks, Prometheus / Grafana.",
-         "lyonflow"),
-        ("IA générative", "RAG hybride dense + BM25 + RRF, reranker, LLM local MLX, évaluation RAGAS ; serveurs MCP pour agents.",
-         "copilot-maintenance"),
-        ("Qualité logicielle", "≈ 1 600 tests pytest cumulés, CI GitHub Actions (ruff, mypy, bandit, CodeQL, e2e sur stack complète), Docker multi-stage non-root.",
+        ("Serving & exploitation", "FastAPI (11 profils RBAC, 2FA TOTP), React/TypeScript (72 écrans, 10 langues), Docker + Caddy/Nginx TLS, sauvegardes & rollback scriptés.",
+         "achats-negociation"),
+        ("IA générative & LLM local", "Assistant LLM local 100 % vLLM (Qwen2.5-14B-AWQ + Qwen3-Embedding-4B, relais isolé), recherche hybride pgvector+tsvector en 10 langues, routeur sémantique (98,7 %), harnais versionnés, AI Act/RGPD ; RAGAS & MCP.",
+         "achats-negociation"),
+        ("Qualité logicielle", "≈ 1 600 tests publics + ≈ 14 800 tests sur Buyvera (pytest + Vitest), CI GitHub Actions (ruff, mypy, bandit, CodeQL), Docker non-root.",
          "marche-hvac"),
         ("Infrastructure as Code", "Terraform AWS : VPC 3 AZ, RDS Multi-AZ, MSK, ElastiCache, ECS Fargate, MWAA, KMS ; Databricks Asset Bundles ; FinOps chiffré.",
          "stripe-fraude-temps-reel"),
@@ -386,7 +388,7 @@ def page_tech():
                          for t, d, s in proofs)
     body = hero("Profil technique", "// Pour les équipes data / tech",
                 'Profil technique — <span class="highlight">les preuves dans le code</span>',
-                "Data Analyst orienté gouvernance et qualité des données, certifié Architecte en intelligence artificielle. Voici ce que je sais faire, où le vérifier, "
+                "Architecte en intelligence artificielle (RNCP 38777, niveau 7), orienté gouvernance, qualité des données et mise en production Data & IA. Voici ce que je sais faire, où le vérifier, "
                 "et comment je raisonne sur les compromis.",
                 '<div class="btn-row"><a class="contact-btn contact-btn-primary" href="https://github.com/PDUCLOS" target="_blank" rel="noopener">GitHub ' + arrow() + '</a>'
                 '<a class="contact-btn contact-btn-secondary" href="/stack.html">Stack détaillée ' + arrow() + '</a></div>')
@@ -394,7 +396,7 @@ def page_tech():
     <section class="page-section">
         <div class="section-container">
             <div class="kpi-row">
-                <div class="kpi"><b>≈ 1 600</b><span>tests automatisés</span></div>
+                <div class="kpi"><b>≈ 16 400</b><span>tests automatisés</span></div>
                 <div class="kpi"><b>28</b><span>DAGs Airflow en prod</span></div>
                 <div class="kpi"><b>6</b><span>dépôts avec CI</span></div>
                 <div class="kpi"><b>{len(PROJECTS)}</b><span>pipelines en draw.io</span></div>

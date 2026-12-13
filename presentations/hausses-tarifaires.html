@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hausses tarifaires — le socle est construit — Patrice Duclos</title>
-    <meta name="description" content="La note de décision présentée à la direction : constat chiffré, difficultés structurelles, chaîne de traitement, calculs clés, état de réalisation, chiffrage en jours, risques et trois décisions demandées.">
+    <meta name="description" content="La note de décision d&#x27;octobre 2026 présentée à la direction : constat chiffré, difficultés structurelles, chaîne de traitement, calculs clés, état de réalisation, chiffrage en jours, risques et décisions demandées. Depuis, le socle a migré vers PostgreSQL 16 + pgvector, React / TypeScript + FastAPI et vLLM (contrat 3.49).">
     <meta name="robots" content="index, follow, noai, noimageai">
     <meta name="tdm-reservation" content="1">
     <meta name="tdm-policy" content="https://pduclos.github.io/LICENSE.txt">
     <meta name="copyright" content="© 2026 Patrice Duclos — tous droits réservés">
     <meta property="og:title" content="Hausses tarifaires — le socle est construit — Patrice Duclos">
-    <meta property="og:description" content="La note de décision présentée à la direction : constat chiffré, difficultés structurelles, chaîne de traitement, calculs clés, état de réalisation, chiffrage en jours, risques et trois décisions demandées.">
+    <meta property="og:description" content="La note de décision d&#x27;octobre 2026 présentée à la direction : constat chiffré, difficultés structurelles, chaîne de traitement, calculs clés, état de réalisation, chiffrage en jours, risques et décisions demandées. Depuis, le socle a migré vers PostgreSQL 16 + pgvector, React / TypeScript + FastAPI et vLLM (contrat 3.49).">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pduclos.github.io/presentations/hausses-tarifaires.html">
     <link rel="canonical" href="https://pduclos.github.io/presentations/hausses-tarifaires.html">
@@ -53,11 +53,11 @@
         <div class="hero-bg-grid"></div>
         <div class="hero-glow hero-glow-1"></div>
         <div class="hero-content">
-            <div class="breadcrumb"><a href="/">Accueil</a> / <a href="/projets/achats-negociation.html">Projet Achats</a> / Présentation technique &amp; demande de décision</div>
+            <div class="breadcrumb"><a href="/">Accueil</a> / <a href="/projets/achats-negociation.html">Projet Achats</a> / Présentation technique &amp; décision (oct. 2026)</div>
             <div class="live-badge" style="position:static;display:inline-flex;margin-bottom:1.2rem"><span class="live-dot"></span> PROJET EN COURS · CHEF DE PROJET</div>
-            <span class="project-tag" style="color:var(--accent-warm)">Présentation technique &amp; demande de décision · 21 slides</span>
+            <span class="project-tag" style="color:var(--accent-warm)">Présentation technique &amp; décision (oct. 2026) · 21 slides</span>
             <h1>Hausses tarifaires — le socle est construit</h1>
-            <p class="lead">La note de décision présentée à la direction : constat chiffré, difficultés structurelles, chaîne de traitement, calculs clés, état de réalisation, chiffrage en jours, risques et trois décisions demandées.</p>
+            <p class="lead">La note de décision d'octobre 2026 présentée à la direction : constat chiffré, difficultés structurelles, chaîne de traitement, calculs clés, état de réalisation, chiffrage en jours, risques et décisions demandées. Depuis, le socle a migré vers PostgreSQL 16 + pgvector, React / TypeScript + FastAPI et vLLM (contrat 3.49).</p>
             <div class="kpi-row">
                 <div class="kpi"><b>21</b><span>slides</span></div>
                 <div class="kpi"><b style="font-size:1rem;line-height:1.4">Direction Achats, DSI, sponsor du projet</b><span>public visé</span></div>
@@ -65,15 +65,21 @@
             <div class="btn-row">
                 <button class="contact-btn contact-btn-primary" id="deck-play">▶ Mode présentation</button>
                 <a class="contact-btn contact-btn-secondary" href="/projets/achats-negociation.html">← Le projet</a>
-                <a class="contact-btn contact-btn-secondary" href="/presentations/plateforme-tarifs.html">Présentation commerciale <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                <a class="contact-btn contact-btn-secondary" href="/presentations/plateforme-tarifs.html">Présentation commerciale (oct. 2026) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
             </div>
         </div>
     </header>
     <section class="page-section">
         <div class="section-container">
-            <div class="arg-card arg-card--rh" style="margin-bottom:2.5rem"><span class="arg-label">Ce que montre ce support</span><ul>
-                <li>Suivi de projet : réalisé / à décider / plus tard, chiffré en jours</li><li>Risques explicites et la façon de les tenir</li><li>Indicateurs de succès mesurables, traçabilité vers le cahier des charges</li>
-                <li><em>Version anonymisée pour le portfolio : nom de l'entreprise, fournisseurs, entités et sites retirés ; notes du présentateur non publiées.</em></li></ul></div>
+            <div class="two-col" style="margin-bottom:2.5rem">
+                <div class="arg-card arg-card--rh"><span class="arg-label">Ce que montre ce support (octobre 2026)</span><ul>
+                    <li>Suivi de projet : réalisé / à décider / plus tard, chiffré en jours</li><li>Risques explicites et la façon de les tenir</li><li>Indicateurs de succès mesurables, traçabilité vers le cahier des charges</li>
+                    <li><em>Version anonymisée pour le portfolio : nom de l'entreprise, fournisseurs, entités et sites retirés ; notes du présentateur non publiées.</em></li></ul></div>
+                <div class="arg-card arg-card--ok"><span class="arg-label">Évolution livrée depuis (décembre 2026 · v0.1.102)</span><ul>
+                    <li><strong>Refonte complète</strong> : migration <strong>PostgreSQL 16 + pgvector</strong> (15 M mouvements, 1 M réf.), nouvelle app <strong>React / TypeScript + FastAPI</strong> (72 écrans, 6 menus métier, 10 langues) ; retrait de DuckDB et R/Shiny.</li>
+                    <li><strong>Assistant LLM local 100 % vLLM</strong> : <code>Qwen2.5-14B-Instruct-AWQ</code> + <code>Qwen3-Embedding-4B</code> derrière un routeur interne (relais API isolé), routeur sémantique (98,7 %), harnais versionnés, zéro prix envoyé au modèle.</li>
+                    <li><strong>Industrialisation</strong> : contrat <strong>3.49</strong> (schéma 45), 11 profils RBAC + 2FA TOTP, Base articles typée à 94,1 %, ≈ 14 800 tests, supervision IAOps (B-288). <a href="/projets/achats-negociation.html" style="color:var(--accent)">Voir l'état actuel →</a></li></ul></div>
+            </div>
             <div class="deck">
             <figure class="slide reveal" id="s1">
                 <button class="slide-img" data-i="0" aria-label="Agrandir la slide 1">
@@ -271,7 +277,7 @@
     </script>
 
     <footer>
-        © 2026 Patrice Duclos — Data Analyst — Lyon · <a href="/LICENSE.txt" style="color:var(--text-muted)">Tous droits réservés</a> ·
+        © 2026 Patrice Duclos — Architecte en intelligence artificielle — Lyon · <a href="/LICENSE.txt" style="color:var(--text-muted)">Tous droits réservés</a> ·
         <a href="https://github.com/PDUCLOS" style="color:var(--accent);text-decoration:none">GitHub</a> ·
         <a href="https://www.linkedin.com/in/patrice-duclos-04819b96" style="color:var(--accent);text-decoration:none">LinkedIn</a>
     </footer>

@@ -27,71 +27,71 @@ ACHATS = dict(
     title="Plateforme d'aide à la négociation achats",
     title_html='Chef de projet achats : transformer chaque hausse tarifaire en <span class="highlight">argument chiffré</span>',
     lead="Projet réel, en cours dans une direction Achats industrielle. Je <strong>pilote le projet de bout en bout</strong> : "
-         "cadrage et analyse métier, business case, cahier des charges, architecture, développement du moteur Python / DuckDB et de "
-         "l'interface R/Shiny, recette avec les acheteurs, déploiement — et sa mise en marché, avec le site commercial.",
-    kpis=[("≈ 1 %", "de la dépense suivie (gain central)"), ("1.71", "contrat d'interface livré"), ("133", "éléments de backlog suivis"),
-          ("≈ 4 650", "tests automatisés"), ("6", "leviers de gain chiffrés")],
+         "cadrage et analyse métier, business case, cahier des charges, architecture, développement (moteur Python / PostgreSQL 16 + pgvector, "
+         "API FastAPI, application React / TypeScript, assistant LLM local), recette avec les acheteurs, déploiement Docker sur VPS — et sa mise en marché.",
+    kpis=[("≈ 1 %", "de la dépense suivie (gain central)"), ("3.49", "contrat d'interface (schéma 45)"), ("≈ 290", "éléments de backlog suivis"),
+          ("≈ 14 800", "tests automatisés"), ("72", "écrans · 10 langues")],
     links=[("Site commercial (Buyvera)", "https://buyvera.fr/", True),
            ("Présentation commerciale", "/presentations/plateforme-tarifs.html", False),
            ("Présentation technique", "/presentations/hausses-tarifaires.html", False)],
     context=[
         "<strong>Ce projet existe et il est en cours.</strong> Je le gère de bout en bout, de l'expression du besoin "
-        "à la mise en production et à la présentation commerciale. <em>Présentation anonymisée : aucune entreprise, aucun fournisseur, aucun site ni aucun montant réel ; "
+        "à la mise en production (<code>app.buyvera.fr</code>) et à la présentation commerciale. <em>Présentation anonymisée : aucune entreprise, aucun fournisseur, aucun site ni aucun montant réel ; "
         "les exemples chiffrés viennent du jeu de démonstration, entièrement fictif. Code non public.</em>",
         "Une direction Achats reçoit chaque année des dizaines de révisions tarifaires, dans tous les formats (Excel, CSV, PDF). "
         "Aujourd'hui, l'acheteur passe <strong>1 à 3 jours par révision</strong> à remettre le fichier au format, rapprocher les références "
         "de l'ERP et chiffrer l'impact — et négocie souvent sur la hausse <em>affichée</em> par le fournisseur.",
-        "Le projet outille deux processus : l'analyse des <strong>tarifs fournisseurs</strong> (de la réception au dossier de négociation) "
+        "Le projet outille deux processus : l'analyse des <strong>tarifs fournisseurs</strong> (de la réception au dossier de négociation, "
+        "avec fiches 360°, meilleur prix du groupe, intercompagnie et assistant IA) "
         "et les <strong>scorecards fournisseurs</strong> trimestrielles (fin de la ressaisie, l'acheteur ne garde que le jugement).",
     ],
     rh=[
-        "<strong>Chef de projet de bout en bout</strong> sur un projet réel : besoins, cahier des charges, architecture, développement, recette, déploiement, commercialisation.",
+        "<strong>Chef de projet de bout en bout</strong> sur un projet réel : besoins, cahier des charges, architecture, développement full-stack & IA, recette, déploiement, commercialisation.",
         "<strong>Business case chiffré</strong> en trois scénarios (bas / central / haut) : de 0,5 % à 2,3 % de la dépense suivie, retour dès le premier trimestre.",
         "Conditions d'échec écrites noir sur blanc : volumes non fiables, référentiel non rattaché, rapport de force défavorable, alertes non suivies.",
         "Organisation proposée : équipe de 8 personnes, dont <strong>deux profils métier</strong> jugés indispensables au succès.",
     ],
     tech=[
-        "Moteur Python 3.12 piloté par configuration YAML : ajouter un fournisseur relève de la <strong>configuration, pas du code</strong>.",
-        "<strong>Cascade de rattachement</strong> L0 exact → L1 règles → L2 approché (rapidfuzz) → L3 arbitrage humain, référentiel versionné et annulable.",
-        "Entrepôt DuckDB (≈ 120 tables, 91 vues d'interface sous contrat versionné), interface R/Shiny en lecture seule, 8 profils d'habilitation fermés côté serveur.",
-        "Qualité : ≈ 3 850 tests Python (pytest-xdist), ≈ 800 tests R (testthat), CI GitHub Actions Python 3.12 / 3.13 + ruff, contrôle d'accès testé.",
-        "Principe directeur : ce que le moteur ne sait pas lire reste <strong>vide avec son motif</strong> — jamais zéro, jamais deviné.",
+        "Architecture 3 couches en conteneurs Docker + Caddy HTTPS : <strong>React / TypeScript</strong> (72 écrans, 10 langues) → <strong>FastAPI</strong> (sessions HttpOnly, 2FA TOTP, 11 profils RBAC) → <strong>moteur Python 3.12+</strong> → <strong>PostgreSQL 16 + pgvector</strong> (testé sur 15 M mouvements, 1 M références).",
+        "<strong>Cascade de rattachement</strong> L0 exact → L1 règles → L2 approché (rapidfuzz) → L3 arbitrage humain, référentiel versionné en ajout seul et annulable ; ajout d'un fournisseur par configuration YAML.",
+        "<strong>Assistant LLM local déconnectable</strong> (100 % <strong>vLLM</strong> : <code>Qwen2.5-14B-Instruct-AWQ</code> + <code>Qwen3-Embedding-4B</code> derrière un routeur interne, relais API sans réseau extérieur pour le moteur) : recherche hybride pgvector + tsvector en 10 langues, routeur sémantique appris (98,7 % en validation), conformité AI Act / RGPD, <strong>aucun prix envoyé au modèle</strong>.",
+        "Qualité : ≈ 14 800 tests automatisés (≈ 9 430 moteur pytest, ≈ 3 750 API pytest, ≈ 1 510 front Vitest, ≈ 125 scorecards), bancs d'évaluation IA (200/200 questions, 2 019/2 019 tours), CI GitHub Actions + ruff, supervision IAOps / Evidently.",
+        "Principe directeur : ce que le moteur ne sait pas lire reste <strong>vide avec son motif</strong> — jamais zéro, jamais deviné ; le navigateur n'envoie jamais de SQL et Buyvera n'écrit jamais dans l'ERP.",
     ],
     custom_sections=[
-        ("nouveautes", "Dernières livraisons", "Contrat d'interface 1.65 → 1.71 : ce qui vient d'être livré",
-         '<p style="margin-bottom:1.5rem">Le projet avance par versions du contrat d\'interface entre le moteur et l\'écran. '
-         "Voici les sept dernières, et ce qui prépare la suivante.</p>"
+        ("nouveautes", "Dernières livraisons", "Contrat 3.40 → 3.49 (v0.1.102 sur VPS) : refonte complète & IA locale",
+         '<p style="margin-bottom:1.5rem">Le projet a franchi un cap majeur fin 2026 : migration complète vers PostgreSQL 16 + pgvector, '
+         "nouvelle application web React + FastAPI (retrait de DuckDB et R/Shiny), déploiement Docker sur VPS et mise en service de l'assistant LLM local.</p>"
          '<div class="three-col" style="margin-bottom:1.2rem">'
-         '<div class="arg-card arg-card--tech"><span class="arg-label">Lecture et qualité des tarifs</span><ul>'
-         "<li><strong>Clés de référence strictes</strong> : une collision est détectée, jamais fusionnée en silence (B-111).</li>"
-         "<li><strong>Date d'effet par ligne</strong> (B-112) et <strong>plausibilité des cotes</strong> (B-113).</li>"
-         "<li><strong>Familles inhabituelles</strong> détectées, avec diagnostic d'encodage des fichiers (B-114).</li>"
-         "<li><strong>Articles à créer et doublons</strong> regroupés par cotes, prix d'achat à mettre à jour, rejet en masse des nouveaux probables (B-116).</li>"
-         "<li><strong>Tarif complémentaire</strong> avec alerte de tarif partiel (B-121) ; colonne matricielle d'entité inconnue bloquée (B-122).</li></ul></div>"
-         '<div class="arg-card arg-card--tech"><span class="arg-label">PDF à tableaux & référentiels</span><ul>'
-         "<li><strong>Tarifs PDF à tableaux</strong> : extraction, puis dépôt validé ; seuil de confiance 0,90 et 24 règles PDF documentées (B-05).</li>"
-         "<li><strong>Table de correspondance des familles</strong> : import CSV / XLSX à six colonnes, modèle commenté, aperçu par défaut, application sur confirmation, "
-         "annulable (B-132).</li>"
-         "<li>Typage choisi par l'utilisateur et contrôlé sur les deux sources : « 007 » reste « 007 ».</li></ul></div>"
-         '<div class="arg-card arg-card--ok"><span class="arg-label">Exploitation sûre</span><ul>'
-         "<li><strong>Purge de la base de démonstration</strong> en quatre temps : plan, approbation, exécution, statut (B-120).</li>"
-         "<li>Garde-fous : environnement démo ou test uniquement, jeton à usage unique, phrase de confirmation, double validation administrateur.</li>"
-         "<li>Sauvegarde vérifiée avant toute purge, <strong>restauration automatique</strong> si l'opération échoue.</li></ul></div></div>"
+         '<div class="arg-card arg-card--tech"><span class="arg-label">Architecture PostgreSQL + React + FastAPI</span><ul>'
+         "<li><strong>Migration PostgreSQL 16 + pgvector</strong> (schéma 45) : base de test volumétrique de 11 Go (15,25 M mouvements, ~1 M références, cache hit 98,3 %).</li>"
+         "<li><strong>Nouvelle interface React / TypeScript / Tailwind</strong> : 72 écrans regroupés en 6 menus métier, <strong>10 langues</strong> (FR, EN, DE, NL, PL, IT, ES, PT, JA, ZH), aide en ligne interactive (Astro Starlight).</li>"
+         "<li><strong>API FastAPI durcie</strong> : sessions HttpOnly, second facteur TOTP, <strong>11 profils RBAC</strong> avec portée fournisseur / entité, catalogue unique d'erreurs typées avec référence d'incident (B-293).</li>"
+         "<li><strong>Déploiement Docker + Caddy HTTPS</strong> (v0.1.102 en ligne) et kit d'installation hors ligne (image PostgreSQL + pgvector exportée).</li></ul></div>"
+         '<div class="arg-card arg-card--tech"><span class="arg-label">Assistant LLM local & recherche hybride</span><ul>'
+         "<li><strong>Inférence privée 100 % vLLM</strong> : deux instances systemd (<code>Qwen2.5-14B-Instruct-AWQ</code> chat + <code>Qwen3-Embedding-4B</code> vecteurs 4 bits) unifiées par un routeur interne ; relais via l'API (le moteur reste isolé du réseau extérieur), zéro prix envoyé au modèle, registre AI Act / RGPD.</li>"
+         "<li><strong>Recherche hybride pgvector + tsvector</strong> : 321 synonymes métier, recherche multilingue sur tout le catalogue maître, stock et fournisseurs par entité.</li>"
+         "<li><strong>Routeur sémantique appris</strong> (<code>qwen3-embedding:4b</code>, 9 branches, 98,7 % en validation) : réduit fortement les appels LLM sans régression.</li>"
+         "<li><strong>Harnais d'évaluation versionnés</strong> : banc 200/200 questions, banc conversationnel multi-tours (2 019/2 019 tours), banc 2 000 questions et banc du type d'article.</li></ul></div>"
+         '<div class="arg-card arg-card--ok"><span class="arg-label">Base articles, types & performances</span><ul>'
+         "<li><strong>Base articles & type d'article</strong> (contrats 3.48–3.49) : synthèse unifiée du catalogue maître (<code>ui_base_articles</code>), typage automatique de <strong>941 110 / 999 868 références (94,1 %)</strong> en 539 types.</li>"
+         "<li><strong>Précalculs nocturnes</strong> (<code>calc_*</code> / <code>ui_*</code>) : opportunités et alertes intercompagnie servies en <strong>64 ms</strong> (1 200 lignes) ; variations indexées (15 s → 31 ms).</li>"
+         "<li><strong>Supervision IAOps (B-288)</strong> : suivi CPU/RAM/disque, charge SQL, rapports Evidently, logs anonymisés RGPD (<code>/24</code>, <code>/48</code>).</li>"
+         "<li><strong>Pilotage enrichi</strong> : fiches 360° fournisseur et article, meilleur prix du groupe, intercompagnie, accords annuels, équivalences fabricants, contre-propositions.</li></ul></div></div>"
          '<div class="three-col">'
-         '<div class="arg-card arg-card--rh"><span class="arg-label">Identité & documentation</span><ul>'
-         "<li>Le produit s'appelle <strong>Buyvera</strong> à l'écran (buyvera.fr) ; le projet reste anonyme.</li>"
-         "<li>Documentation refaite : <strong>quatre schémas draw.io</strong> d'architecture (ci-dessous) et une simulation de groupe.</li>"
-         "<li><strong>Assistant LLM local</strong>, optionnel et déconnectable : spécification, pipeline et étude de modèles écrits (B-118) ; rien n'est développé avant décision.</li>"
-         "<li><strong>Budget IT et gains</strong> recalculés dans un classeur à formules (B-133).</li></ul></div>"
-         '<div class="arg-card arg-card--ok"><span class="arg-label">En cours — contrat 1.72</span><ul>'
-         "<li>Restauration guidée après purge ; lister et ranger les sauvegardes, avec leur schéma d'organisation.</li>"
-         "<li>Paquet de transfert vers une autre machine.</li>"
-         "<li>Sauvegarde automatique : modèles d'ordonnancement, statut et alerte de sauvegarde ancienne.</li></ul></div>"
-         '<div class="arg-card arg-card--rh"><span class="arg-label">Défauts connus, suivis au backlog</span><ul>'
-         "<li>B-123 : 42 liens corrects suspendus pour « prix incohérent ».</li>"
-         "<li>B-127 : les économies comptent des lignes en quarantaine.</li>"
-         "<li>B-119 : petits défauts d'interface.</li>"
-         "<li><em>Les défauts sont nommés et chiffrés, pas cachés : c'est la règle du projet.</em></li></ul></div></div>"),
+         '<div class="arg-card arg-card--rh"><span class="arg-label">Gouvernance & qualité des données</span><ul>'
+         "<li><strong>Traductions sourcées</strong> : validation contre IATE et Wikidata, rejet automatique hors langue / hors sens, correction utilisateur en usage.</li>"
+         "<li><strong>Sécurité vérifiée</strong> : audits de sécurité, d'écritures concurrentes et de conformité RGPD / AI Act datés et suivis.</li>"
+         "<li><strong>Tarifs PDF à tableaux</strong>, clés strictes, détection d'anomalies et quarantaine : zéro fusion silencieuse.</li></ul></div>"
+         '<div class="arg-card arg-card--ok"><span class="arg-label">Exploitation & fiabilité</span><ul>'
+         "<li><strong>Déploiements réversibles</strong> : sauvegarde vérifiée avant chaque montée de version, retour arrière en une commande, <code>verifier.sh</code> post-déploiement.</li>"
+         "<li><strong>Règle d'or</strong> : aucune mise en ligne tant que la suite API et le banc 200 questions ne sont pas verts.</li>"
+         "<li><strong>Purge RGPD nocturne</strong> automatisée et contrôlée.</li></ul></div>"
+         '<div class="arg-card arg-card--rh"><span class="arg-label">Chantiers en cours</span><ul>'
+         "<li><strong>Chiffrement au repos</strong> (LUKS2) et identité signée avant mise en production client.</li>"
+         "<li><strong>UX dynamique</strong> : généralisation des blocs déplaçables sur les écrans secondaires.</li>"
+         "<li><strong>Nouvelles fonctions métier</strong> : baisses de volume, transferts, demandes de prix spéciaux, visites fournisseurs.</li>"
+         "<li><em>Les limites et chantiers ouverts sont nommés et suivis au backlog : c'est la règle du projet.</em></li></ul></div></div>"),
         ("presentations", "Mise en marché", "Site commercial et présentations du projet",
          '<p style="margin-bottom:1.5rem">Le produit a son <strong>site commercial bilingue</strong> (Astro, marque Buyvera — buyvera.fr) et deux supports '
          "que j'ai conçus et présentés : l'un pour <strong>vendre</strong>, l'autre pour <strong>obtenir une décision</strong> de la direction.</p>"
@@ -102,11 +102,11 @@ ACHATS = dict(
          "rien promis qui ne soit livré.</p></div></a>"
          '<div class="deck-cards">'
          '<a class="deck-card" href="/presentations/plateforme-tarifs.html"><img src="/presentations/plateforme-tarifs/01.webp" alt="Première slide de la présentation commerciale" loading="lazy" width="1600" height="900">'
-         '<div><span class="project-tag" style="color:var(--accent-warm)">Présentation commerciale · 38 slides</span>'
-         "<h3>Plateforme tarifs — entrer en négociation en sachant</h3><p>Enjeux, six chapitres fonctionnels, différenciation, limites assumées.</p></div></a>"
+         '<div><span class="project-tag" style="color:var(--accent-warm)">Présentation commerciale (oct. 2026) · 38 slides</span>'
+         "<h3>Plateforme tarifs — entrer en négociation en sachant</h3><p>Support v1 (oct. 2026) : enjeux, six chapitres fonctionnels, différenciation, limites assumées. Encart de mise à jour déc. 2026 intégré.</p></div></a>"
          '<a class="deck-card" href="/presentations/hausses-tarifaires.html"><img src="/presentations/hausses-tarifaires/01.webp" alt="Première slide de la présentation technique" loading="lazy" width="1600" height="900">'
-         '<div><span class="project-tag" style="color:var(--accent-warm)">Présentation technique · 21 slides</span>'
-         "<h3>Hausses tarifaires — le socle est construit</h3><p>Constat, chaîne, calculs, état de réalisation, chiffrage, risques, décisions.</p></div></a>"
+         '<div><span class="project-tag" style="color:var(--accent-warm)">Présentation technique (oct. 2026) · 21 slides</span>'
+         "<h3>Hausses tarifaires — le socle est construit</h3><p>Note de décision v1 (oct. 2026) : constat, chaîne, calculs, chiffrage, risques. Encart de mise à jour déc. 2026 intégré.</p></div></a>"
          "</div>"),
         ("mon-role", "Mon rôle", "Je gère le projet complet",
          '<div class="three-col">'
@@ -116,14 +116,14 @@ ACHATS = dict(
          "<li><strong>Cahier des charges</strong> versionné (v3) et <strong>traçabilité des exigences</strong> jusqu'aux tests.</li>"
          "<li><strong>Business case</strong> : 6 leviers chiffrés en 3 scénarios, conditions d'échec explicites.</li></ul></div>"
          '<div class="arg-card arg-card--ok"><span class="arg-label">Pilotage & suivi</span><ul>'
-         "<li><strong>Backlog de 133 éléments</strong> décrits assez précisément pour être chiffrés, priorisés avec le référent métier.</li>"
+         "<li><strong>Backlog de ≈ 290 éléments</strong> décrits assez précisément pour être chiffrés, priorisés avec le référent métier.</li>"
          "<li><strong>Décisions datées</strong> et tracées (périmètre gelé, arbitrages, choix d'architecture).</li>"
          "<li><strong>Contrôles réguliers</strong> de l'avancement et revues de code datées : ce qui est réellement livré, pas ce qui est annoncé.</li>"
          "<li><strong>Recette</strong> sur fichiers réels rejoués, rapport remis à l'acheteur pour validation ; jalons go / no-go.</li>"
          "<li><strong>Pilotage de lots délégués</strong> : chaque lot a sa demande écrite, ses critères d'acceptation et sa grille de contrôle.</li></ul></div>"
          '<div class="arg-card arg-card--tech"><span class="arg-label">Réalisation & mise en marché</span><ul>'
-         "<li><strong>Architecture et développement</strong> : moteur Python / DuckDB, interface R/Shiny, ≈ 4 650 tests, intégration continue.</li>"
-         "<li><strong>Déploiement</strong> : plan de fiabilité, sauvegardes, mises à jour sans perte, habilitations.</li>"
+         "<li><strong>Architecture et développement</strong> : moteur Python / PostgreSQL 16 + pgvector, API FastAPI, front React / TypeScript, assistant LLM local, ≈ 14 800 tests, intégration continue.</li>"
+         "<li><strong>Déploiement</strong> : conteneurs Docker + Caddy HTTPS sur VPS (<code>app.buyvera.fr</code>), sauvegardes vérifiées, retours arrière scriptés, 11 profils RBAC + 2FA TOTP.</li>"
          "<li><strong>Présentations</strong> commerciale et de décision, conçues et présentées.</li>"
          '<li><strong>Site commercial</strong> bilingue du produit (Astro) : <a href="https://buyvera.fr/" style="color:var(--accent)">le voir →</a></li></ul></div></div>'),
         ("parties-prenantes", "Parties prenantes", "Qui a besoin de quoi",
@@ -178,15 +178,16 @@ ACHATS = dict(
         ("Normalisation", "process", ["Devises, unités", "Masques de référence"]),
         ("Rattachement", "ml", ["Cascade L0 → L2", "Arbitrage humain (L3)"]),
         ("Analyse", "process", ["Hausse pondérée volumes", "Prix spéciaux, écarts ERP"]),
-        ("Entrepôt", "storage", ["DuckDB + journal"]),
-        ("Restitution", "ui", ["Interface R/Shiny", "Mémo + dossier Excel", "Scorecards + Board"]),
+        ("Entrepôt", "storage", ["PostgreSQL 16 + pgvector", "Vues ui_* + précalculs"]),
+        ("Restitution & IA", "ui", ["API FastAPI + React/TS", "Assistant LLM (vLLM)", "Scorecards + Mémo Excel"]),
     ],
     edges=[("s0n0", "s1n0", "", False), ("s0n1", "s1n0", "", False), ("s1n0", "s1n1", "", False),
            ("s1n1", "s2n0", "", False), ("s2n0", "s2n1", "", False), ("s2n1", "s3n0", "", False),
            ("s3n0", "s3n1", "doute", True), ("s3n0", "s4n0", "", False), ("s3n1", "s4n0", "", False),
-           ("s4n0", "s4n1", "", False), ("s4n1", "s5n0", "", False), ("s5n0", "s6n0", "lecture seule", False),
-           ("s6n0", "s6n1", "", False), ("s6n1", "s6n2", "", False)],
-    band=("Configuration YAML par fournisseur · pytest (≈ 3 850) · testthat (≈ 800) · GitHub Actions · ERP en lecture seule", "infra"),
+           ("s4n0", "s4n1", "", False), ("s4n1", "s5n0", "", False), ("s5n0", "s5n1", "", False),
+           ("s5n1", "s6n0", "", False), ("s5n1", "s6n1", "", False),
+           ("s6n0", "s6n2", "", False)],
+    band=("Docker + Caddy HTTPS · 11 profils RBAC + 2FA · ≈ 14 800 tests (pytest + Vitest) · GitHub Actions · ERP en lecture seule", "infra"),
     steps=[
         "<strong>Déposer</strong> — le fichier est reçu tel quel, empreinté et archivé ; un doublon est refusé.",
         "<strong>Comprendre</strong> — gabarit reconnu, clé unique détectée, compte rendu de lecture présenté avant tout calcul.",
@@ -194,31 +195,33 @@ ACHATS = dict(
         "<strong>Analyser</strong> — hausse pondérée, impact annualisé, Pareto, remises, plafonds de prix spéciaux, écarts d'application ERP ; les aberrants partent en quarantaine.",
         "<strong>Négocier</strong> — mémo d'une page, support Excel et demande de reprise ; chaque chiffre renvoie à sa source.",
     ],
-    extra_diagrams=[("achats-arch-pipeline", "Pipeline de données : du fichier tarif aux décisions (10 étapes)"),
-                    ("achats-arch-logique", "Couches, règles de la maison, profils et droits"),
-                    ("achats-arch-deploiement", "Déploiement et intégration continue : aujourd'hui, cible, option LLM"),
+    extra_diagrams=[("achats-arch-pipeline", "Pipeline de données : du fichier tarif aux décisions (PostgreSQL 16 + pgvector)"),
+                    ("achats-assistant-arbre", "Arbre de décision et routage sémantique de l'assistant LLM local"),
+                    ("achats-arch-deploiement", "Déploiement Docker, intégration continue et exploitation VPS"),
+                    ("achats-architecture", "Architecture globale et flux de données"),
                     ("achats-parcours", "Parcours d'un tarif — et ce que l'outil refuse de faire"),
-                    ("achats-cascade", "Cascade de rattachement aux références ERP"),
-                    ("achats-architecture", "Architecture et flux de données")],
-    langs=[("Python", 78), ("R", 18), ("YAML", 3), ("JavaScript", 1)],
-    tags=["Business Analysis", "Achats", "Business case", "Règles de gestion", "Cahier des charges", "Python", "DuckDB",
-          "R / Shiny", "rapidfuzz", "pandas", "YAML", "pytest", "GitHub Actions"],
+                    ("achats-cascade", "Cascade de rattachement aux références ERP")],
+    langs=[("Python", 68), ("TypeScript", 22), ("SQL", 7), ("YAML", 3)],
+    tags=["Business Analysis", "Achats", "PostgreSQL", "pgvector", "FastAPI", "React / TypeScript",
+          "LLM local", "vLLM", "Docker", "Python", "rapidfuzz", "pytest", "Vitest", "GitHub Actions"],
     stack=[
-        ("Analyse métier", "Règles de gestion, cas limites, revue critique des règles (défauts critiques, lacunes)", "Formaliser ce que l'acheteur fait implicitement"),
-        ("Business case", "6 leviers chiffrés en 3 scénarios, conditions d'échec", "Décision d'investissement argumentée"),
-        ("Cahier des charges + backlog", "Exigences tracées, lots chiffrables, jalons go / no-go", "Pilotage de projet"),
-        ("Python + pandas", "Moteur de lecture, normalisation et analyse", "Industrialiser des règles métier"),
-        ("rapidfuzz", "Rapprochement approché des références", "Matching robuste avec garde-fous"),
-        ("DuckDB", "Entrepôt analytique en fichier, vues sous contrat", "Analytique embarquée sans serveur"),
-        ("R / Shiny", "Poste de travail acheteur, 5 profils", "Interface métier"),
-        ("YAML", "Un fichier de configuration par fournisseur", "Évolutivité sans développement"),
-        ("pytest · testthat · GitHub Actions", "≈ 3 850 tests Python + ≈ 800 tests R, CI multi-versions", "Fiabilité des chiffres"),
+        ("Analyse métier & pilotage", "Règles de gestion, business case (6 leviers), backlog (≈ 290 éléments), recette, mise en marché", "Formaliser et piloter de bout en bout"),
+        ("Python 3.12+ & pandas", "Moteur de lecture, normalisation, typage d'articles, précalculs nocturnes", "Industrialiser les règles métier"),
+        ("PostgreSQL 16 + pgvector", "Entrepôt analytique (15 M mouvements, 1 M références), vues ui_* sous contrat 3.49, recherche hybride", "Scalabilité, intégrité et recherche sémantique"),
+        ("FastAPI", "API REST sécurisée : sessions HttpOnly, 2FA TOTP, 11 profils RBAC, catalogue d'erreurs typées", "Contrôle d'accès et découplage front/moteur"),
+        ("React · TypeScript · Tailwind", "Application web 72 écrans, 10 langues, aide en ligne Astro Starlight", "Poste de travail acheteur moderne"),
+        ("Assistant LLM local (vLLM)", "Qwen2.5-14B-Instruct-AWQ + Qwen3-Embedding-4B (routeur vLLM, relais isolé), routeur sémantique (98,7 %), harnais versionnés, AI Act / RGPD", "Interroger les données sans exposer les prix"),
+        ("rapidfuzz & YAML", "Cascade de rattachement L0 → L3, un fichier de configuration par fournisseur", "Évolutivité sans développement"),
+        ("Docker · Caddy · VPS", "Déploiement conteneurisé HTTPS (app.buyvera.fr), kit hors ligne, sauvegardes & rollback", "Exploitation fiable et réversible"),
+        ("pytest · Vitest · Evidently · CI", "≈ 14 800 tests automatisés, CI GitHub Actions (ruff), supervision IAOps (B-288)", "Fiabilité des chiffres et des modèles"),
     ],
-    matrix=dict(ci="y", tests="y", docker="p", orch="p", tracking="n", monitoring="p", serving="y", deploy="y", iac="n"),
-    matrix_notes=dict(ci="Python 3.12 / 3.13, ruff ; R testthat", tests="≈ 3 850 tests Python + ≈ 800 tests R",
-                      docker="Déploiement conteneurisé multi-utilisateurs planifié", orch="Campagnes planifiables, rejouables",
-                      monitoring="Journal de toutes les opérations, registre des injections", serving="Interface R/Shiny",
-                      deploy="MVP déployé sur VPS, accès sécurisé (compte sur demande), démo sur données fictives ; mise en service par lots"),
+    matrix=dict(ci="y", tests="y", docker="y", orch="y", tracking="y", monitoring="y", serving="y", deploy="y", iac="p"),
+    matrix_notes=dict(ci="Python 3.12 / 3.13, ruff ; Vitest + build TypeScript", tests="≈ 14 800 tests (≈ 9 430 moteur, ≈ 3 750 API, ≈ 1 510 front, ≈ 125 scorecards) + bancs IA",
+                      docker="Pile Docker Compose complète (PostgreSQL+pgvector, moteur, API, React, Caddy) + kit hors ligne", orch="Calculs de nuit (calc_* / ui_*), purge RGPD nocturne, campagnes rejouables",
+                      tracking="Registre des modèles IA (AI Act / RGPD), harnais d'évaluation versionnés", monitoring="Supervision IAOps (B-288) : CPU/RAM/SQL, rapports Evidently, journal des accès anonymisé RGPD",
+                      serving="API FastAPI + application React/TS (72 écrans, 10 langues) + assistant vLLM (Qwen2.5-14B-AWQ + Qwen3-Embedding-4B)",
+                      deploy="Déployé en ligne sur VPS (app.buyvera.fr, v0.1.102, démo données fictives), sauvegardes vérifiées et rollback scripté",
+                      iac="Scripts d'installation, compose multi-environnements et kit hors ligne versionnés"),
     snippets=[
         ("tarifs/rattachement.py — niveau L3 de la cascade : rapprochement approché motivé",
          '''# L3 — rapprochement approché (RG-07). `score_cutoff` : rapidfuzz abandonne tôt les candidats
@@ -230,10 +233,10 @@ cands = [{"reference_erp": par_norm[c], "score": round(sc, 1),
           "separe": f"{refnorm} ≠ {c}"} for c, sc, _ in choix if sc >= s.get("seuil_candidat_min", 0)]'''),
     ],
     limits=[
-        "Déploiement conteneurisé multi-utilisateurs (B-92) et connexion à l'annuaire d'entreprise encore au backlog.",
-        "Défauts connus et suivis : B-123 (liens suspendus à tort), B-127 (économies et quarantaine), B-119 (interface).",
-        "Un seul profil sectoriel riche (industriel) en plus du profil générique ; interface en français.",
+        "Chiffrement au repos (LUKS2) et identité signée planifiés avant la première mise en production client.",
+        "Généralisation des blocs UX déplaçables sur les écrans secondaires et connexion à l'annuaire d'entreprise encore au backlog.",
         "Gains estimés tant que la première campagne sur données réelles n'a pas eu lieu — la méthode de mesure est prête.",
+        "Données produites par un modèle (traductions, typage) jamais marquées valides sans preuve (sources IATE / Wikidata, seuil d'erreur < 5 %, correction utilisateur).",
         "Revue critique des règles métier menée : défauts critiques identifiés (paliers, remises, encodages) et corrigés un par un, avec test dédié.",
     ],
 )
