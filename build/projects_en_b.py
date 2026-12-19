@@ -320,9 +320,9 @@ STRENGTHS_EN = {
     ],
     "achats-negociation": [
         "<strong>Project led end to end</strong>: scoping, 3-scenario business case, PostgreSQL + FastAPI + React/TS architecture, UAT, Docker VPS deployment, go-to-market.",
-        "<strong>Compliant local LLM assistant</strong>: 100% vLLM (Qwen2.5-14B-AWQ + Qwen3-Embedding-4B, isolated relay), multilingual pgvector + tsvector hybrid search (10 languages), semantic router (98.7%), no prices sent to the model.",
+        "<strong>Compliant private AI assistant</strong>: private vLLM model or EU-hosted API (isolated relay), multi-turn questions, multilingual pgvector + tsvector hybrid search (10 languages), no prices sent to the model.",
         "<strong>Extensible through configuration</strong>: adding a supplier is YAML, not code; L0 → L3 matching cascade with human review, master item base auto-typed at 94.1%.",
-        "<strong>Industrial-grade quality</strong>: ≈ 14,800 tests (pytest + Vitest), 200/200 and 2,019/2,019 AI benches, contract 3.49, 11 RBAC profiles + 2FA TOTP, IAOps monitoring.",
+        "<strong>Industrial-grade quality</strong>: automated tests (pytest + Vitest), AI benches replayed before each release, contract 3.50 with a Medallion Gold layer, 11 RBAC profiles + 2FA TOTP, IAOps monitoring.",
     ],
     "csvtraitement": [
         "<strong>Large volumes without memory saturation</strong>: streaming reads in 10,000-row chunks, 500K+ rows processed.",

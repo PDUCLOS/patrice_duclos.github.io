@@ -23,7 +23,7 @@ BLOCS = [
       "Auditer régulièrement les pratiques de gestion des données au regard des réglementations locales et internationales (RGPD, AI Act)",
       "Évaluer les risques liés aux données, en particulier de qualité et de sécurité"],
      ["Gouvernance / RGPD / AI Act", "Évaluation & conformité IA (harnais, AI Act, RGPD)",
-      "SQL (analytique, spatial, OLAP)", "pytest & Vitest (≈ 16 400 tests)"],
+      "SQL (analytique, spatial, OLAP)", "pytest & Vitest (≈ 1 600 tests publics)"],
      ["achats-negociation", "rhone-distribution", "gouvernance-spotify", "stripe-fraude-temps-reel", "csvtraitement", "lyonflow"]),
     ("BC02", "Concevoir et déployer des architectures de données pour l'IA", "Architecture", "#38BDF8",
      ["Identifier les besoins d'architecture en analysant les contraintes techniques, opérationnelles et les normes applicables",

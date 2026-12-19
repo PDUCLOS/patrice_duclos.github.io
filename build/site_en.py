@@ -30,7 +30,7 @@ STACK_EN = [
                                 ("Model Context Protocol", 3, "MCP servers")]),
     ("MLOps & quality", [("MLflow (tracking + registry)", 4, "LyonFlow, Stripe, Predictive maintenance"),
                          ("Drift & IAOps: Evidently / PSI", 4, "Buyvera (B-288), LyonFlow, Stripe, Predictive maintenance"),
-                         ("pytest & Vitest (≈ 16,400 tests)", 4, "Buyvera ≈ 14,800, LyonFlow 653, HVAC 559, MLindustrial 223…"),
+                         ("pytest & Vitest (≈ 1,600 public tests)", 4, "LyonFlow 653, HVAC 559, MLindustrial 223… + Buyvera suites"),
                          ("GitHub Actions (ruff, mypy, bandit, CodeQL)", 4, "Buyvera, LyonFlow, Stripe, HVAC, RAG, MLindustrial"),
                          ("Prometheus / Grafana", 3, "LyonFlow, Maintenance copilot")]),
     ("Deployment & infrastructure", [("Docker / Docker Compose", 4, "Buyvera (full stack + offline kit), all production-grade projects"),
@@ -64,7 +64,7 @@ BLOCS_EN = [
       "Regularly audit data management practices against local and international regulations (GDPR, AI Act)",
       "Assess data-related risks, especially quality and security risks"],
      ["Governance / GDPR / AI Act", "AI evaluation & compliance (harnesses, AI Act, GDPR)",
-      "SQL (analytics, spatial, OLAP)", "pytest & Vitest (≈ 16,400 tests)"],
+      "SQL (analytics, spatial, OLAP)", "pytest & Vitest (≈ 1,600 public tests)"],
      ["achats-negociation", "rhone-distribution", "gouvernance-spotify", "stripe-fraude-temps-reel", "csvtraitement", "lyonflow"]),
     ("BC02", "Design and deploy data architectures for AI", "Architecture", "#38BDF8",
      ["Identify architecture needs by analyzing technical and operational constraints and applicable standards",
@@ -197,7 +197,7 @@ def page_rh(h):
          "12 months at Carrier with three solutions still in use after I left, and an MLOps platform deployed <strong>in production</strong>. "
          "The move into data is done; what remains is 20 years of field experience that junior profiles don't have."),
         ("“Senior on the business side, but junior on the tech side?”",
-         "The code is verifiable: ≈ 1,600 automated tests across public repos plus ≈ 14,800 on Buyvera (architecture and AI-agent steering under versioned contracts, code reviews and blocking tests), CI, Docker, Airflow, MLflow, vLLM, Terraform. The <a href=\"/en/tech-profile.html\" style=\"color:var(--accent)\">tech profile page</a> details each proof."),
+         "The code is verifiable: ≈ 1,600 automated tests across public repos, plus Buyvera's test suites (architecture and AI-agent steering under versioned contracts, code reviews and blocking tests), CI, Docker, Airflow, MLflow, vLLM, Terraform. The <a href=\"/en/tech-profile.html\" style=\"color:var(--accent)\">tech profile page</a> details each proof."),
         ("“Why not a younger, less expensive profile?”",
          "Because the cost of a failed data project almost never comes from the code: it comes from a badly framed problem. "
          "I know how to talk to a sales director, a buyer, a maintenance technician — and translate their need into KPIs."),
@@ -224,7 +224,7 @@ def page_rh(h):
                the decision-maker is asking. Then I build the tool that answers it — and I put it into production.</p>
             <div class="two-col">
                 <div class="arg-card arg-card--rh reveal"><span class="arg-label">Current role</span><ul>
-                    <li><strong>End-to-end Project Manager</strong> on a real, ongoing procurement project</li>
+                    <li><strong>End-to-end Project Manager</strong> on an ongoing personal procurement project</li>
                     <li>Scoping, architecture, development, acceptance testing, deployment</li>
                     <li>Go-to-market: presentations and <a href="https://buyvera.fr/en/" style="color:var(--accent)">sales website</a></li>
                     <li><a href="/en/projects/achats-negociation.html" style="color:var(--accent)">See the project →</a></li></ul></div>
@@ -311,9 +311,9 @@ def page_tech(h):
          "stripe-fraude-temps-reel"),
         ("Serving & operations", "FastAPI (11 RBAC profiles, 2FA TOTP), React/TypeScript (72 screens, 10 languages), Docker + Caddy/Nginx TLS, scripted backups & rollback.",
          "achats-negociation"),
-        ("Generative AI & local LLM", "100% vLLM local LLM assistant (Qwen2.5-14B-AWQ + Qwen3-Embedding-4B, isolated relay), multilingual pgvector+tsvector hybrid search (10 languages), semantic router (98.7%), versioned harnesses, AI Act/GDPR; RAGAS & MCP.",
+        ("Generative AI & local LLM", "Private AI assistant (vLLM or EU-hosted API, isolated relay), multilingual pgvector+tsvector hybrid search (10 languages), versioned harnesses, AI Act/GDPR; RAGAS & MCP.",
          "achats-negociation"),
-        ("Software quality", "≈ 1,600 public tests + ≈ 14,800 tests on Buyvera (pytest + Vitest), GitHub Actions CI (ruff, mypy, bandit, CodeQL), non-root Docker.",
+        ("Software quality", "≈ 1,600 public tests + Buyvera suites (pytest + Vitest), GitHub Actions CI (ruff, mypy, bandit, CodeQL), non-root Docker.",
          "marche-hvac"),
         ("Infrastructure as Code", "Terraform AWS: 3-AZ VPC, Multi-AZ RDS, MSK, ElastiCache, ECS Fargate, MWAA, KMS; Databricks Asset Bundles; costed FinOps.",
          "stripe-fraude-temps-reel"),
@@ -331,7 +331,7 @@ def page_tech(h):
     <section class="page-section">
         <div class="section-container">
             <div class="kpi-row">
-                <div class="kpi"><b>≈ 16,400</b><span>automated tests</span></div>
+                <div class="kpi"><b>≈ 1,600</b><span>tests in public repos</span></div>
                 <div class="kpi"><b>28</b><span>Airflow DAGs</span></div>
                 <div class="kpi"><b>6</b><span>repositories with CI</span></div>
                 <div class="kpi"><b>{len(PROJECTS)}</b><span>pipelines in draw.io</span></div>

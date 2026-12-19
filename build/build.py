@@ -188,7 +188,7 @@ STACK = [
                                 ("Model Context Protocol", 3, "Serveurs MCP")]),
     ("MLOps & qualité", [("MLflow (tracking + registry)", 4, "LyonFlow, Stripe, Maintenance prédictive"),
                          ("Drift & IAOps : Evidently / PSI", 4, "Buyvera (B-288), LyonFlow, Stripe, Maintenance prédictive"),
-                         ("pytest & Vitest (≈ 16 400 tests)", 4, "Buyvera ≈ 14 800, LyonFlow 653, HVAC 559, MLindustrial 223…"),
+                         ("pytest & Vitest (≈ 1 600 tests publics)", 4, "LyonFlow 653, HVAC 559, MLindustrial 223… + suites Buyvera"),
                          ("GitHub Actions (ruff, mypy, bandit, CodeQL)", 4, "Buyvera, LyonFlow, Stripe, HVAC, RAG, MLindustrial"),
                          ("Prometheus / Grafana", 3, "LyonFlow, Copilote maintenance")]),
     ("Déploiement & infrastructure", [("Docker / Docker Compose", 4, "Buyvera (pile complète + kit hors ligne), tous les projets industrialisés"),
@@ -263,7 +263,7 @@ def page_rh():
          "12 mois chez Carrier avec trois dispositifs restés en service après mon départ, et une plateforme MLOps déployée <strong>en production</strong>. "
          "Le passage à la data est acquis ; ce qui reste, c'est 20 ans de terrain que les profils juniors n'ont pas."),
         ("« Senior métier, mais junior technique ? »",
-         "Le code est vérifiable : ≈ 1 600 tests automatisés sur les dépôts publics et ≈ 14 800 sur Buyvera (pilote d'architecture et d'agents IA sous contrats versionnés, revues de code et tests bloquants), CI, Docker, Airflow, MLflow, vLLM, Terraform. La <a href=\"/profil-tech.html\" style=\"color:var(--accent)\">page technique</a> détaille chaque preuve."),
+         "Le code est vérifiable : ≈ 1 600 tests automatisés sur les dépôts publics, plus les suites de Buyvera (pilote d'architecture et d'agents IA sous contrats versionnés, revues de code et tests bloquants), CI, Docker, Airflow, MLflow, vLLM, Terraform. La <a href=\"/profil-tech.html\" style=\"color:var(--accent)\">page technique</a> détaille chaque preuve."),
         ("« Pourquoi pas un profil plus jeune et moins cher ? »",
          "Parce que le coût d'un projet data raté ne vient presque jamais du code : il vient d'un problème mal posé. "
          "Je sais parler à un directeur commercial, un acheteur, un technicien de maintenance — et traduire leur besoin en indicateurs."),
@@ -290,7 +290,7 @@ def page_rh():
                que se pose le décideur. Puis je construis l'outil qui y répond — et je le mets en production.</p>
             <div class="two-col">
                 <div class="arg-card arg-card--rh reveal"><span class="arg-label">Rôle actuel</span><ul>
-                    <li><strong>Chef de projet de bout en bout</strong> sur un projet achats réel, en cours</li>
+                    <li><strong>Chef de projet de bout en bout</strong> sur un projet achats personnel, en cours</li>
                     <li>Cadrage, architecture, développement, recette, déploiement</li>
                     <li>Mise en marché : présentations et <a href="https://buyvera.fr/" style="color:var(--accent)">site commercial</a></li>
                     <li><a href="/projets/achats-negociation.html" style="color:var(--accent)">Voir le projet →</a></li></ul></div>
@@ -376,9 +376,9 @@ def page_tech():
          "stripe-fraude-temps-reel"),
         ("Serving & exploitation", "FastAPI (11 profils RBAC, 2FA TOTP), React/TypeScript (72 écrans, 10 langues), Docker + Caddy/Nginx TLS, sauvegardes & rollback scriptés.",
          "achats-negociation"),
-        ("IA générative & LLM local", "Assistant LLM local 100 % vLLM (Qwen2.5-14B-AWQ + Qwen3-Embedding-4B, relais isolé), recherche hybride pgvector+tsvector en 10 langues, routeur sémantique (98,7 %), harnais versionnés, AI Act/RGPD ; RAGAS & MCP.",
+        ("IA générative & LLM local", "Assistant IA privé (vLLM ou API UE, relais isolé), recherche hybride pgvector+tsvector en 10 langues, harnais versionnés, AI Act/RGPD ; RAGAS & MCP.",
          "achats-negociation"),
-        ("Qualité logicielle", "≈ 1 600 tests publics + ≈ 14 800 tests sur Buyvera (pytest + Vitest), CI GitHub Actions (ruff, mypy, bandit, CodeQL), Docker non-root.",
+        ("Qualité logicielle", "≈ 1 600 tests publics + suites Buyvera (pytest + Vitest), CI GitHub Actions (ruff, mypy, bandit, CodeQL), Docker non-root.",
          "marche-hvac"),
         ("Infrastructure as Code", "Terraform AWS : VPC 3 AZ, RDS Multi-AZ, MSK, ElastiCache, ECS Fargate, MWAA, KMS ; Databricks Asset Bundles ; FinOps chiffré.",
          "stripe-fraude-temps-reel"),
@@ -396,7 +396,7 @@ def page_tech():
     <section class="page-section">
         <div class="section-container">
             <div class="kpi-row">
-                <div class="kpi"><b>≈ 16 400</b><span>tests automatisés</span></div>
+                <div class="kpi"><b>≈ 1 600</b><span>tests sur dépôts publics</span></div>
                 <div class="kpi"><b>28</b><span>DAGs Airflow en prod</span></div>
                 <div class="kpi"><b>6</b><span>dépôts avec CI</span></div>
                 <div class="kpi"><b>{len(PROJECTS)}</b><span>pipelines en draw.io</span></div>
